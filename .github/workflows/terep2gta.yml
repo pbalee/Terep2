@@ -1,0 +1,45 @@
+name: terep2gta build
+on:
+  push:
+    paths: ["terep2gta/**", ".github/workflows/terep2gta.yml"]
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    defaults:
+      run:
+        working-directory: terep2gta
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable || true
+      - name: Import
+        run: godot --headless --import || true
+      - name: Linux
+        run: mkdir -p build && godot --headless --export-release "Linux" build/terep2.x86_64
+      - name: Windows
+        run: godot --headless --export-release "Windows" build/terep2.exe
+      - name: Android (debug-signed, telepitheto)
+        run: |
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$PWD/debug.keystore
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          godot --headless --export-debug "Android" build/terep2.apk
+      - name: GTA grafika (Linux, Windows, Android)
+        run: |
+          godot --headless --export-release "Linux GTA" build/terep2gta.x86_64
+          godot --headless --export-release "Windows GTA" build/terep2gta.exe
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$PWD/debug.keystore
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+          godot --headless --export-debug "Android GTA" build/terep2gta.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terep2gta
+          path: terep2gta/build/
