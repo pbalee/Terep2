@@ -1,19 +1,18 @@
 # Terep2GTA
 
-A DOS-os **Deformers / Terep2** terepjáró techdemó (Nagymáthé Dénes, 1996–97) újraírása **Godot 4.4**-ben.
-Linuxon, Windowson és Androidon fut emuláció nélkül, és az **eredeti játékfájlokat** olvassa be
-(`MAP.PCX`, `COL.PCX`, `MAPTEX.PCX`, `CAR1.DAT`, `CAR1.PCX`).
+Terepjárós játék **Godot 4.4**-ben, Linuxra, Windowsra és Androidra. A 90-es évek DOS-os
+**Terep2 / Deformers** techdemója (Nagymáthé Dénes, 1996–97) ihlette, amivel gyerekként sokat játszottam.
 
-> Csak magáncélra készült, nem az eredeti szerző munkája, és nem terjesztésre szánt. Az eredeti játék a szerző tulajdona.
-> A repóban lévő `original/` mappa az eredeti adatfájlok másolata, hogy a játék önmagában is elinduljon.
+> A játék önálló: a pálya és az autó saját, a `tools/gen_data.py` generálja őket a `data/` mappába.
+> Az eredeti játékból (program, pálya, autó, képek) semmit nem tartalmaz.
 
 ## Mi ez?
 
-- Indítás után azonnal vezetni lehet, nincs menü. Egy autó van, az eredeti `CAR1.DAT` modellel és textúrával.
+- Indítás után azonnal vezetni lehet, nincs menü. Egy autó van (saját modell és textúra).
 - Két megjelenés, játék közben váltható:
-  - **Klasszikus**: az eredeti szögletes, lapos színezésű vagy textúrázott terep, mai felbontásban, éles élekkel.
+  - **Klasszikus**: 90-es évekbeli stílusú, szögletes, lapos színezésű vagy textúrázott terep, mai felbontásban, éles élekkel.
   - **GTA (modern)**: ugyanaz a pálya valódi fénnyel, árnyékkal, dinamikus éggel, vízzel, fákkal, fűvel, lámpákkal, napszakokkal.
-- A pálya az eredeti térképfájlok átrajzolásával módosítható (magasság: `MAP.PCX`, szín: `COL.PCX`).
+- A pálya a `tools/gen_data.py` átírásával vagy a térképfájlok átrajzolásával módosítható (magasság: `MAP.PCX`, szín: `COL.PCX`).
 - Az autó összeroncsolódik nagy ütközéskor, a felület (aszfalt, fű, föld, víz) más-más tapadást ad, a kerekek a talaj színét szórják.
 
 ## Billentyűk (PC)
@@ -67,10 +66,24 @@ Az érintőgombok csak telefonon látszanak (PC-n a `--touch` kapcsolóval előh
 
 Egy üres `modern.txt` az exe mellett a GTA megjelenést teszi alapértelmezetté. A mentett beállítások (megjelenés, napszak, némítás) a játék felhasználói mappájában (`user://`) vannak.
 
-## Az eredeti fájlok használata
+## A pálya és az autó (`data/`)
 
-A játék ebben a sorrendben keresi az adatfájlokat: az exe melletti mappa, az exe melletti `terep2/` mappa, a `user://terep2/`, végül a beépített `original/`.
-Az exe tehát bemásolható az eredeti játék mellé, és az ottani fájlokat használja. Saját pálya: az eredeti `MAP.PCX` / `COL.PCX` átrajzolása és bemásolása.
+| Fájl | Tartalom |
+|---|---|
+| `MAP.PCX` | domborzat (256×256, a palettaindex × 0,44 m a magasság) |
+| `COL.PCX` | talaj: index = 16 × sáv + árnyalat (aszfalt, fű, föld, szikla, homok, víz) |
+| `MAPTEX.PCX` | a talaj 16×16-os pixelmintái sávonként és árnyalatonként |
+| `CAR1.DAT`, `CAR1.PCX` | az autó 3D modellje és textúrája (karosszéria, üveg, lámpák, kerék) |
+
+Újragenerálás (más véletlen pályához más `--seed`):
+
+```
+python3 tools/gen_data.py              # -> data/
+python3 tools/gen_data.py --seed 42
+```
+
+A játék ebben a sorrendben keresi az adatfájlokat: az exe melletti mappa, az exe melletti `terep2/` mappa, a `user://terep2/`, végül a beépített `data/`.
+Saját pálya tehát az exe mellé másolt `MAP.PCX` / `COL.PCX` / `MAPTEX.PCX` fájlokkal is kipróbálható, fordítás nélkül.
 
 ## Fordítás
 
@@ -94,6 +107,8 @@ A `.github/workflows/terep2gta.yml` GitHub Actions folyamat mindhárom platformr
 | `main.gd` | Klasszikus játék: terep, autó, fizika, hang, kamera, kezelőfelület |
 | `modern.gd` | GTA megjelenés (a `main.gd`-ből öröklődik): égbolt, napszakok, fák, fű, víz, lámpák |
 | `launcher.gd` | Induláskor kiválasztja a megjelenést, teljes képernyő |
-| `pcx.gd`, `cardat.gd` | Az eredeti PCX képek és `CARn.DAT` autómodellek beolvasása |
+| `pcx.gd`, `cardat.gd` | A PCX képek és a `CARn.DAT` autómodell beolvasása |
+| `tools/gen_data.py` | A pálya és az autó generátora (Python + numpy) |
+| `data/` | A generált pálya és autó |
 | `sounds.gd` | A hangok szintézise (motor élő szintézissel, ütközés) |
 | `*.gdshader` | Terep, víz, égbolt, lombozat, vignetta |

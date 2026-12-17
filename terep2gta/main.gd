@@ -1,5 +1,5 @@
 extends Node3D
-# Terep2 / Deformers - ujrairas Godot 4-ben. Az eredeti jatekfajlokat (PCX, DAT) olvassa.
+# Terep2 - terepjaros jatek Godot 4-ben, a 90-es evek DOS-os Terep2 / Deformers emlekere. A palyat es az autot (PCX, DAT) a data/ mappabol olvassa.
 
 const SKY := Color8(85, 181, 255)
 const CELL := 4.0          # meter / terkep-pixel
@@ -96,12 +96,12 @@ func _ready() -> void:
 	_build_sound()
 	_respawn(true)
 
-# eredeti jatekmappa: az exe mellett (ott vannak az eredeti fajlok), user://, vagy a beepitett masolat
+# adatmappa: az exe mellett, user://, vagy a beepitett data/ (sajat palya es auto, tools/gen_data.py)
 func _find_data_dir() -> String:
-	for c in [OS.get_executable_path().get_base_dir(), OS.get_executable_path().get_base_dir() + "/terep2", "user://terep2", "res://original"]:
+	for c in [OS.get_executable_path().get_base_dir(), OS.get_executable_path().get_base_dir() + "/terep2", "user://terep2", "res://data"]:
 		if FileAccess.file_exists(c + "/MAP.PCX") and FileAccess.file_exists(c + "/COL.PCX"):
 			return c
-	return "res://original"
+	return "res://data"
 
 func _build_heights(mp: Dictionary) -> void:
 	hmap.resize(MAP_W * MAP_H)
@@ -545,13 +545,9 @@ func _build_ui() -> void:
 			zl.add_theme_color_override("font_color", Color(1, 1, 1, 0.85)); zl.mouse_filter = Control.MOUSE_FILTER_IGNORE; layer.add_child(zl)
 		_sync_zoom_handle()
 	var top := Label.new()
-	top.text = "-DEFORMERS-  ATOMIC VEHICLE SIMULATION SYSTEM (C)NAGYMATHE DENES 1996-1997"
+	top.text = "TEREP2GTA"
 	top.position = Vector2(12, 6); top.add_theme_font_size_override("font_size", 18)
 	layer.add_child(top)
-	var bot := Label.new(); bot.text = "WORK-IN-PROGRESS DEMO VERSION"
-	bot.add_theme_font_size_override("font_size", 18)
-	bot.position = Vector2(vs.x * 0.5 - 150, vs.y - 30)
-	layer.add_child(bot)
 
 func _btn(layer: CanvasLayer, action: String, pos: Vector2, size: float, label: String, colr: Color) -> void:
 	var img := Image.create(int(size), int(size), false, Image.FORMAT_RGBA8)

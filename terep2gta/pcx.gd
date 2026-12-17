@@ -1,5 +1,5 @@
 class_name Pcx
-# 8 bites, 1 sikos PCX dekoder (az eredeti jatek palettas kepei)
+# 8 bites, 1 sikos PCX dekoder (a palya es az auto palettas kepei)
 
 static func load_file(path: String) -> Dictionary:
 	var b := FileAccess.get_file_as_bytes(path)

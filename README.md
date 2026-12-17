@@ -1,10 +1,8 @@
 # Terep2
-Terep2 Claude teszt
 
+Terepjárós játék Godot 4-ben (Linux / Windows / Android), a 90-es évek DOS-os Terep2 / Deformers techdemójának emlékére.
+A pálya és az autó saját, az eredeti játékból semmit nem tartalmaz.
 
-https://drive.google.com/file/d/1HeQOXz1WUsDV8UdqsTG_poHa4gDYJfuk/view?usp=sharing
+## Terep2GTA
 
-## Terep2GTA (Godot újraírás)
-
-A `terep2gta/` mappában van a játék Godot 4 újraírása (Linux / Windows / Android), billentyűkkel és leírással:
-[terep2gta/README.md](terep2gta/README.md). Az eredeti fájlokat használja, csak magáncélra.
+A játék a `terep2gta/` mappában van, billentyűkkel és leírással: [terep2gta/README.md](terep2gta/README.md).
