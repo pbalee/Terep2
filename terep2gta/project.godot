@@ -64,3 +64,4 @@ tod={"deadzone": 0.5, "events": [Object(InputEventKey,"resource_local_to_scene":
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
