@@ -7,6 +7,8 @@ on:
 jobs:
   export:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     container:
       image: barichello/godot-ci:4.4.1
     defaults:
@@ -46,3 +48,17 @@ jobs:
         with:
           name: terep2gta
           path: terep2gta/build/
+      - name: APK-k a repó apk/ mappájába (telefonról is letölthető)
+        if: github.ref == 'refs/heads/main'
+        working-directory: .
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          mkdir -p apk
+          cp terep2gta/build/terep2.apk apk/Terep2-klasszikus.apk
+          cp terep2gta/build/terep2gta.apk apk/Terep2GTA.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk/
+          git commit -m "APK frissítés (${GITHUB_SHA::7}) [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
