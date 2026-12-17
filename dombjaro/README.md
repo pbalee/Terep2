@@ -1,4 +1,4 @@
-# Terep2GTA
+# Dombjáró
 
 Terepjárós játék **Godot 4.4**-ben, Linuxra, Windowsra és Androidra. A 90-es évek DOS-os
 **Terep2 / Deformers** techdemója (Nagymáthé Dénes, 1996–97) ihlette, amivel gyerekként sokat játszottam.
@@ -53,7 +53,7 @@ Terepjárós játék **Godot 4.4**-ben, Linuxra, Windowsra és Androidra. A 90-e
 Az érintőgombok csak telefonon látszanak (PC-n a `--touch` kapcsolóval előhozhatók).
 
 - Bal alul: `<` `>` kormány. Jobb alul: GAZ, FEK.
-- Jobb felül: REPTET (tartva), RESET, TEX (mint az `F10`), STILUS (mint az `F9`), IDŐ (mint a `T`), HANG (mint az `M`).
+- Jobb felül: REPTET (tartva), RESET, TEX (mint az `F10`), STILUS (mint az `F9`), IDŐ (mint a `T`, csak GTA nézetben).
 - Bárhol húzva a képernyőn a kamera forog (a gombokon nem). A bal oldali csúszka zoomol (felül `+`, alul `−`).
 
 ## Indítási kapcsolók
@@ -82,21 +82,21 @@ python3 tools/gen_data.py              # -> data/
 python3 tools/gen_data.py --seed 42
 ```
 
-A játék ebben a sorrendben keresi az adatfájlokat: az exe melletti mappa, az exe melletti `terep2/` mappa, a `user://terep2/`, végül a beépített `data/`.
+A játék ebben a sorrendben keresi az adatfájlokat: az exe melletti mappa, az exe melletti `dombjaro/` mappa, a `user://dombjaro/`, végül a beépített `data/`.
 Saját pálya tehát az exe mellé másolt `MAP.PCX` / `COL.PCX` / `MAPTEX.PCX` fájlokkal is kipróbálható, fordítás nélkül.
 
 ## Fordítás
 
-Godot **4.4.1** (Compatibility renderer) kell hozzá. A projekt a `terep2gta/` mappában van.
+Godot **4.4.1** (Compatibility renderer) kell hozzá. A projekt a `dombjaro/` mappában van.
 
 ```
-godot --headless --path terep2gta --import
-godot --headless --path terep2gta --export-release "Linux"       build/terep2.x86_64
-godot --headless --path terep2gta --export-release "Windows GTA" build/terep2gta.exe
+godot --headless --path dombjaro --import
+godot --headless --path dombjaro --export-release "Linux"       build/dombjaro-klasszikus.x86_64
+godot --headless --path dombjaro --export-release "Windows GTA" build/dombjaro.exe
 ```
 
-Az export presetek: `Linux`, `Windows` (klasszikus indulású) és `Android GTA`, `Linux GTA`, `Windows GTA` (GTA indulású). Androidra egyetlen APK készül (`hu.pbalee.terep2gta`): GTA nézettel indul, a STILUS gombbal váltható, és megjegyzi az utolsó választást.
-A `.github/workflows/terep2gta.yml` GitHub Actions folyamat lefordítja őket, az APK-t pedig a repó [`apk/Terep2.apk`](../apk/Terep2.apk) fájljába teszi (debug-aláírású, telefonról is letölthető).
+Az export presetek: `Linux`, `Windows` (klasszikus indulású) és `Android GTA`, `Linux GTA`, `Windows GTA` (GTA indulású). Androidra egyetlen APK készül (`hu.pbalee.dombjaro`): GTA nézettel indul, a STILUS gombbal váltható, és megjegyzi az utolsó választást.
+A `.github/workflows/dombjaro.yml` GitHub Actions folyamat lefordítja őket, az APK-t pedig a repó [`apk/Dombjaro.apk`](../apk/Dombjaro.apk) fájljába teszi (debug-aláírású, telefonról is letölthető).
 
 ## Fájlok
 

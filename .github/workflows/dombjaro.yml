@@ -1,7 +1,7 @@
-name: terep2gta build
+name: Dombjáró build
 on:
   push:
-    paths: ["terep2gta/**", ".github/workflows/terep2gta.yml"]
+    paths: ["dombjaro/**", ".github/workflows/dombjaro.yml"]
   workflow_dispatch:
 
 jobs:
@@ -13,7 +13,7 @@ jobs:
       image: barichello/godot-ci:4.4.1
     defaults:
       run:
-        working-directory: terep2gta
+        working-directory: dombjaro
     steps:
       - uses: actions/checkout@v4
       - name: Export templates
@@ -26,31 +26,31 @@ jobs:
       - name: Import
         run: godot --headless --import || true
       - name: Linux
-        run: mkdir -p build && godot --headless --export-release "Linux" build/terep2.x86_64
+        run: mkdir -p build && godot --headless --export-release "Linux" build/dombjaro-klasszikus.x86_64
       - name: Windows
-        run: godot --headless --export-release "Windows" build/terep2.exe
+        run: godot --headless --export-release "Windows" build/dombjaro-klasszikus.exe
       - name: Android kulcs (debug-signed, telepitheto)
         run: keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
       - name: GTA grafika (Linux, Windows, Android)
         run: |
-          godot --headless --export-release "Linux GTA" build/terep2gta.x86_64
-          godot --headless --export-release "Windows GTA" build/terep2gta.exe
+          godot --headless --export-release "Linux GTA" build/dombjaro.x86_64
+          godot --headless --export-release "Windows GTA" build/dombjaro.exe
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$PWD/debug.keystore
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
-          godot --headless --export-debug "Android GTA" build/terep2.apk
+          godot --headless --export-debug "Android GTA" build/dombjaro.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: terep2gta
-          path: terep2gta/build/
+          name: dombjaro
+          path: dombjaro/build/
       - name: APK-k a repó apk/ mappájába (telefonról is letölthető)
         if: github.ref == 'refs/heads/main'
         working-directory: .
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           mkdir -p apk
-          rm -f apk/Terep2-klasszikus.apk apk/Terep2GTA.apk
-          cp terep2gta/build/terep2.apk apk/Terep2.apk
+          rm -f apk/Terep2-klasszikus.apk apk/Terep2GTA.apk apk/Terep2.apk
+          cp dombjaro/build/dombjaro.apk apk/Dombjaro.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A apk/

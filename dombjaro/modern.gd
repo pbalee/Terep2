@@ -1,5 +1,5 @@
 extends "res://main.gd"
-# Terep2 - MODERN grafika: ugyanaz a palya (MAP.PCX magassag, COL.PCX szinek), de valodi vilagitassal,
+# Dombjaro - MODERN (GTA) grafika: ugyanaz a palya (MAP.PCX magassag, COL.PCX szinek), de valodi vilagitassal,
 # arnyekokkal, egboltal, koddal, vizzel, fakkal es szikla-tereptargyakkal.
 
 const POOL_SIZE := 48
@@ -33,6 +33,7 @@ const TODS := [
 ]
 
 func _init() -> void:
+	is_modern = true
 	baked_shade = false
 
 func _ready() -> void:

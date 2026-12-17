@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Terep2GTA – saját pálya és saját autó generátora.
+Dombjáró – saját pálya és saját autó generátora.
 
 Elkészíti a data/ mappa fájljait ugyanabban a formátumban, amit a játék olvas
 (8 bites palettás PCX, és a DAT autómodell). Minden tartalom itt, kódból születik:

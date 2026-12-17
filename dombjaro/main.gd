@@ -1,5 +1,5 @@
 extends Node3D
-# Terep2 - terepjaros jatek Godot 4-ben, a 90-es evek DOS-os Terep2 / Deformers emlekere. A palyat es az autot (PCX, DAT) a data/ mappabol olvassa.
+# Dombjaro - terepjaros jatek Godot 4-ben, a 90-es evek DOS-os Terep2 / Deformers techdemoja ihlette. A palyat es az autot (PCX, DAT) a data/ mappabol olvassa.
 
 const SKY := Color8(85, 181, 255)
 const CELL := 4.0          # meter / terkep-pixel
@@ -46,6 +46,7 @@ var prev_fwd := 0.0
 var lean_roll := 0.0
 var lean_pitch := 0.0
 var _frames := 0
+var is_modern := false              # a modern.gd allitja be; a lefordított jatekban a jelenet fajlneve mas, arra nem lehet hagyatkozni
 var baked_shade := true             # klasszikus: arnyalas a modellbe sutve; modern: valodi fenyek
 var surf := PackedByteArray()      # 0 aszfalt, 1 fu, 2 fold/szikla, 3 viz
 var wheels: Array[VehicleWheel3D] = []
@@ -98,7 +99,7 @@ func _ready() -> void:
 
 # adatmappa: az exe mellett, user://, vagy a beepitett data/ (sajat palya es auto, tools/gen_data.py)
 func _find_data_dir() -> String:
-	for c in [OS.get_executable_path().get_base_dir(), OS.get_executable_path().get_base_dir() + "/terep2", "user://terep2", "res://data"]:
+	for c in [OS.get_executable_path().get_base_dir(), OS.get_executable_path().get_base_dir() + "/dombjaro", "user://dombjaro", "res://data"]:
 		if FileAccess.file_exists(c + "/MAP.PCX") and FileAccess.file_exists(c + "/COL.PCX"):
 			return c
 	return "res://data"
@@ -527,8 +528,7 @@ func _build_ui() -> void:
 	if touch: _btn(layer, "lift", Vector2(vs.x - 190 - m, m), 190, "REPTET", Color(1, 0.9, 0.2, 0.3))
 	if touch: _btn(layer, "reset", Vector2(vs.x - 190 - m - 150 - 20, m), 150, "RESET", Color(0.6, 0.8, 1, 0.3))
 	if touch: _btn(layer, "toggle_tex", Vector2(vs.x - 190 - m - 300 - 40, m), 150, "TEX", Color(0.8, 0.6, 1, 0.3))
-	if touch and scene_file_path.ends_with("modern.tscn"): _btn(layer, "tod", Vector2(vs.x - 190 - m - 750 - 100, m), 150, "IDO", Color(1, 0.8, 0.4, 0.3))
-	if touch: _btn(layer, "sound", Vector2(vs.x - 190 - m - 600 - 80, m), 150, "HANG", Color(0.5, 1, 0.8, 0.3))
+	if touch and is_modern: _btn(layer, "tod", Vector2(vs.x - 190 - m - 600 - 80, m), 150, "IDO", Color(1, 0.8, 0.4, 0.3))
 	if touch: _btn(layer, "style", Vector2(vs.x - 190 - m - 450 - 60, m), 150, "STILUS", Color(1, 0.7, 0.5, 0.3))
 	if touch:
 		# zoom csuszka a bal oldalon (felul = kozel, alul = tavol)
@@ -545,7 +545,7 @@ func _build_ui() -> void:
 			zl.add_theme_color_override("font_color", Color(1, 1, 1, 0.85)); zl.mouse_filter = Control.MOUSE_FILTER_IGNORE; layer.add_child(zl)
 		_sync_zoom_handle()
 	var top := Label.new()
-	top.text = "TEREP2GTA"
+	top.text = "DOMBJÁRÓ"
 	top.position = Vector2(12, 6); top.add_theme_font_size_override("font_size", 18)
 	layer.add_child(top)
 
@@ -654,7 +654,7 @@ func _toggle_fullscreen() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 func _switch_style() -> void:
-	var to_modern := not scene_file_path.ends_with("modern.tscn")
+	var to_modern := not is_modern
 	var f := FileAccess.open("user://style.txt", FileAccess.WRITE)
 	if f: f.store_string("modern" if to_modern else "classic")
 	get_tree().change_scene_to_file.call_deferred("res://modern.tscn" if to_modern else "res://main.tscn")
@@ -685,7 +685,7 @@ func _fly(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	_frames += 1
 	if OS.has_environment("TEREP_SWITCH"):
-		if _frames == 20 and not scene_file_path.ends_with("modern.tscn"): _switch_style()
+		if _frames == 20 and not is_modern: _switch_style()
 		if _frames == 60: print("scene ", scene_file_path); get_tree().quit()
 	if OS.has_environment("TEREP_WATER") and _frames == 3:
 		var found := false
