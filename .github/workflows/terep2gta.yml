@@ -29,13 +29,8 @@ jobs:
         run: mkdir -p build && godot --headless --export-release "Linux" build/terep2.x86_64
       - name: Windows
         run: godot --headless --export-release "Windows" build/terep2.exe
-      - name: Android (debug-signed, telepitheto)
-        run: |
-          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
-          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$PWD/debug.keystore
-          export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
-          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
-          godot --headless --export-debug "Android" build/terep2.apk
+      - name: Android kulcs (debug-signed, telepitheto)
+        run: keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
       - name: GTA grafika (Linux, Windows, Android)
         run: |
           godot --headless --export-release "Linux GTA" build/terep2gta.x86_64
@@ -43,7 +38,7 @@ jobs:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$PWD/debug.keystore
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
-          godot --headless --export-debug "Android GTA" build/terep2gta.apk
+          godot --headless --export-debug "Android GTA" build/terep2.apk
       - uses: actions/upload-artifact@v4
         with:
           name: terep2gta
@@ -54,11 +49,11 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           mkdir -p apk
-          cp terep2gta/build/terep2.apk apk/Terep2-klasszikus.apk
-          cp terep2gta/build/terep2gta.apk apk/Terep2GTA.apk
+          rm -f apk/Terep2-klasszikus.apk apk/Terep2GTA.apk
+          cp terep2gta/build/terep2.apk apk/Terep2.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apk/
+          git add -A apk/
           git commit -m "APK frissítés ($(echo "$GITHUB_SHA" | cut -c1-7)) [skip ci]" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main

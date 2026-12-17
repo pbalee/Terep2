@@ -95,10 +95,8 @@ godot --headless --path terep2gta --export-release "Linux"       build/terep2.x8
 godot --headless --path terep2gta --export-release "Windows GTA" build/terep2gta.exe
 ```
 
-Az export presetek: `Android`, `Linux`, `Windows` (klasszikus indulású) és `Android GTA`, `Linux GTA`, `Windows GTA` (GTA indulású). Az Androidos csomagnevek: `hu.pbalee.terep2` és `hu.pbalee.terep2gta`.
-A `.github/workflows/terep2gta.yml` GitHub Actions folyamat mindhárom platformra lefordítja őket (debug-aláírású APK).
-
-Állapot: Linuxon a játékot és a képeket kipróbáltam. Az Android-fordítást, a GitHub Actions folyamatot és a telefonos teljesítményt még nem teszteltem.
+Az export presetek: `Linux`, `Windows` (klasszikus indulású) és `Android GTA`, `Linux GTA`, `Windows GTA` (GTA indulású). Androidra egyetlen APK készül (`hu.pbalee.terep2gta`): GTA nézettel indul, a STILUS gombbal váltható, és megjegyzi az utolsó választást.
+A `.github/workflows/terep2gta.yml` GitHub Actions folyamat lefordítja őket, az APK-t pedig a repó [`apk/Terep2.apk`](../apk/Terep2.apk) fájljába teszi (debug-aláírású, telefonról is letölthető).
 
 ## Fájlok
 

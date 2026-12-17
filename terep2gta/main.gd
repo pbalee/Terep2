@@ -560,7 +560,10 @@ func _btn(layer: CanvasLayer, action: String, pos: Vector2, size: float, label: 
 	var b := TouchScreenButton.new()
 	b.texture_normal = ImageTexture.create_from_image(img)
 	b.shape = CircleShape2D.new(); (b.shape as CircleShape2D).radius = size * 0.5
-	b.shape_centered = true; b.action = action; b.position = pos; b.passby_press = true
+	b.shape_centered = true; b.action = action; b.position = pos
+	# csak a tartos gombok (kormany, gaz, fek, reptet) indulnak rahuzott ujjal is; a kapcsolokhoz uj erintes kell,
+	# kulonben a nezetvaltas utan az ott maradt ujj azonnal visszakapcsolna
+	b.passby_press = action in ["steer_left", "steer_right", "gas", "brake", "lift"]
 	layer.add_child(b)
 	ui_circles.append([pos + Vector2(size, size) * 0.5, size * 0.5])
 	var l := Label.new(); l.text = label; l.position = pos; l.size = Vector2(size, size)
@@ -576,7 +579,7 @@ func _input(e: InputEvent) -> void:
 		if (e.keycode == KEY_ENTER or e.keycode == KEY_KP_ENTER) and e.alt_pressed or e.keycode == KEY_F11:
 			_toggle_fullscreen()
 	if e.is_action_pressed("toggle_tex") and not e.is_echo(): _toggle_tex()
-	if e.is_action_pressed("style") and not e.is_echo(): _switch_style()
+	if e.is_action_pressed("style") and not e.is_echo() and _frames > 45: _switch_style()   # betoltes utan ~0,75 mp-ig nem valt
 	if e.is_action_pressed("sound") and not e.is_echo(): _toggle_sound()
 	if e.is_action_pressed("tod") and not e.is_echo(): _cycle_tod()
 
